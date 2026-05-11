@@ -1,2 +1,92 @@
 "use strict";
 
+
+
+// Elemenets
+const user_input = document.querySelector(".login-form__input")
+const password_input = document.querySelector(".login-form__input")
+const btl_login = document.querySelector(".login-form__btn")
+
+//TRANSFER Elements
+const tr_userName = document.querySelector(".tr_userName")
+const tr_amount = document.querySelector(".tr_amount")
+const tr_btn= document.querySelector(".tr_btn")
+
+// LOAN Elements
+const ln_input = document.querySelector(".ln_input")
+const ln_btn = document.querySelector(".ln_btn")
+
+// CLOSE ACCOUNT Elements
+const cl_userName = document.querySelector(".cl_userName")
+const cl_password = document.querySelector(".cl_password")
+
+
+// Transaction Historique
+const conatinerTransactions = document.querySelector(".transactions")
+
+// Data 
+const account1 = {
+    owner: "Aimad Moustajil",
+    movements: [100, -100, 200, -250],
+    interestRate: 1.2,
+    pin: 1111
+};
+
+const account2 = {
+    owner: "Sara Benali",
+    movements: [500, -120, 340, -50, 900],
+    interestRate: 1.5,
+    pin: 2222
+};
+
+const account3 = {
+    owner: "Youssef Karim",
+    movements: [1200, -300, -150, 700, 400],
+    interestRate: 1.1,
+    pin: 3333
+};
+
+const account4 = {
+    owner: "Lina Haddad",
+    movements: [200, 450, -100, -80, 600],
+    interestRate: 1.3,
+    pin: 4444
+};
+
+const account5 = {
+    owner: "Omar El Idrissi",
+    movements: [1000, -500, 250, -100, 300],
+    interestRate: 1.4,
+    pin: 5555
+};
+
+const accounts = [account1,account2,account3,account4,account5];
+
+
+
+
+
+
+
+
+// Function
+const displayMovement = function(movemenets) {
+    conatinerTransactions.innerHTML = '';
+    movemenets.forEach(function (mov,i) {
+        const type = mov > 0 ? "deposit" : "withdraw";
+
+        const html = `<div class="transaction transaction--${type}">
+                        <div class="transaction__left">
+                            <span class="transaction__badge">
+                                ${type.toUpperCase()}
+                            </span>
+                            <p>Today</p>
+                        </div>
+                        <h4>$ ${mov}</h4>
+                    </div>`;
+                    conatinerTransactions.insertAdjacentHTML("afterbegin",html)
+    })
+}
+
+
+displayMovement(account1.movements)

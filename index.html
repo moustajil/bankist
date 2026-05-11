@@ -8,6 +8,8 @@
     <!-- CSS -->
     <link rel="stylesheet" href="style.css">
 
+    <script src="script.js" defer></script>
+
     <!-- GOOGLE FONT -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,7 +24,8 @@
         <header class="header">
 
             <div class="header__title">
-                <h2>Good Afternoon, Aimad 👋</h2>
+                <h2>Log In To Get started </h2>
+                <!--Good Afternoon, Aimad 👋-->
             </div>
 
             <div class="header__logo">
@@ -133,18 +136,18 @@
                         <div class="form-group">
 
                             <div>
-                                <input type="text" placeholder="Transfer To">
+                                <input type="text" placeholder="Transfer To" class="tr_userName">
                                 <p>Username</p>
                             </div>
 
                             <div>
-                                <input type="number" placeholder="Amount">
+                                <input type="number" placeholder="Amount" class="tr_amount">
                                 <p>Amount</p>
                             </div>
 
                         </div>
 
-                        <button>Send Money</button>
+                        <button class="tr_btn">Send Money</button>
 
                     </div>
 
@@ -156,13 +159,13 @@
                         <div class="form-group">
 
                             <div>
-                                <input type="number" placeholder="Loan Amount">
+                                <input type="number" placeholder="Loan Amount" class="ln_input">
                                 <p>Loan Value</p>
                             </div>
 
                         </div>
 
-                        <button>Request Loan</button>
+                        <button class="ln_btn">Request Loan</button>
 
                     </div>
 
@@ -174,11 +177,11 @@
                         <div class="form-group">
 
                             <div>
-                                <input type="text" placeholder="Username">
+                                <input type="text" placeholder="Username" class="cl_userName">
                             </div>
 
                             <div>
-                                <input type="password" placeholder="PIN">
+                                <input type="password" placeholder="PIN" class="cl_password">
                             </div>
 
                         </div>
