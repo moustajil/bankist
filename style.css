@@ -156,10 +156,10 @@ body{
     gap: 25px;
 }
 
-.dashboard{
+/*.dashboard{
     opacity: 0%;
     transition: all 1s;
-}
+}*/
 
 /* =========================
    TRANSACTIONS

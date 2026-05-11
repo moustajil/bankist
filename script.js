@@ -24,6 +24,10 @@ const cl_password = document.querySelector(".cl_password")
 // Transaction Historique
 const conatinerTransactions = document.querySelector(".transactions")
 
+
+// Total Balance
+const totalBalance = document.querySelector(".total-balance")
+
 // Data 
 const account1 = {
     owner: "Aimad Moustajil",
@@ -62,14 +66,9 @@ const account5 = {
 
 const accounts = [account1,account2,account3,account4,account5];
 
-
-
-
-
-
-
-
 // Function
+
+// Add Transaction
 const displayMovement = function(movemenets) {
     conatinerTransactions.innerHTML = '';
     movemenets.forEach(function (mov,i) {
@@ -88,5 +87,29 @@ const displayMovement = function(movemenets) {
     })
 }
 
-
 displayMovement(account1.movements)
+
+const calcDisplayBalance = function (movements) {
+    const balance = movements.reduce((acc,mov)=>acc+mov,0);
+    totalBalance.textContent = `$${balance}`;
+}
+
+calcDisplayBalance(account2.movements)
+
+
+const user = "Aimad Moustajil"
+
+const createUserName = function(acc) {
+        acc.forEach(function(acc) {
+        acc.username = 
+        acc.owner.toLocaleLowerCase()
+        .split(" ")
+        .map(word => word[0]).
+        join("");
+    })
+}
+
+
+//console.log(accounts)
+//console.log(createUserName(accounts))
+
