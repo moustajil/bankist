@@ -13,6 +13,7 @@ const loanBtn = document.querySelector(".ln_btn");
 
 const closeUserInput = document.querySelector(".cl_userName");
 const closePasswordInput = document.querySelector(".cl_password");
+const btnCloseAccount = document.querySelector(".bt_closeAccount")
 
 const transactionsContainer = document.querySelector(".transactions");
 const totalBalance = document.querySelector(".total-balance");
@@ -306,4 +307,29 @@ transferBtn.addEventListener("click", e => {
 });
 
 
-console.log(accounts);
+// Delet Account
+btnCloseAccount.addEventListener("click",function(e) {
+    e.preventDefault()
+
+    if (closeUserInput.value === currentAccount.username &&
+         Number(closePasswordInput.value) === currentAccount.pin) {
+          const index = accounts.findIndex(acc =>acc.username === currentAccount.username)
+          console.log(index)
+          accounts.splice(index,1)
+          dashboard.style.opacity = 0;
+          welcomeText.textContent = "Log In To Get started"
+    }
+
+})
+
+
+// Loan
+loanBtn.addEventListener("click",function(e){
+    e.preventDefault()
+    const amount = Number(loanInput.value)
+    if (amount > 0 && currentAccount.movements.some(
+        mov => mov >= amount/10
+    )) {
+        
+    }
+})
