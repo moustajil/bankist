@@ -97,6 +97,14 @@ const calcDisplayBalance = function (movements) {
 calcDisplayBalance(account2.movements)
 
 
+// Calc Display Summary 
+const calcDisplaySummary = function(movements){
+    const incomes = movements.filter( mov => mov > 0)
+    .reduce((acc,ele) => acc + ele,0)
+}
+
+calcDisplaySummary(account2.movements)
+
 const user = "Aimad Moustajil"
 
 const createUserName = function(acc) {
@@ -109,7 +117,24 @@ const createUserName = function(acc) {
     })
 }
 
+createUserName(accounts)
+
 
 //console.log(accounts)
 //console.log(createUserName(accounts))
 
+
+// Find Account
+
+let currentAccount;
+
+// Event Handler
+btl_login.addEventListener("click",function(e){
+    e.preventDefault()
+    currentAccount = accounts.find(
+        acc => acc.owner === user_input.value.toString()
+    )
+
+
+    console.log(currentAccount)
+})
