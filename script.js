@@ -1,170 +1,309 @@
 "use strict";
 
+const loginInput = document.querySelector(".login-form__input");
+const passwordInput = document.querySelector(".login-form__input_password");
+const loginBtn = document.querySelector(".login-form__btn");
 
+const transferUserInput = document.querySelector(".tr_userName");
+const transferAmountInput = document.querySelector(".tr_amount");
+const transferBtn = document.querySelector(".tr_btn");
 
-// Elemenets
-const user_input = document.querySelector(".login-form__input")
-const password_input = document.querySelector(".login-form__input_password")
-const btl_login = document.querySelector(".login-form__btn")
+const loanInput = document.querySelector(".ln_input");
+const loanBtn = document.querySelector(".ln_btn");
 
-//TRANSFER Elements
-const tr_userName = document.querySelector(".tr_userName")
-const tr_amount = document.querySelector(".tr_amount")
-const tr_btn= document.querySelector(".tr_btn")
+const closeUserInput = document.querySelector(".cl_userName");
+const closePasswordInput = document.querySelector(".cl_password");
 
-// LOAN Elements
-const ln_input = document.querySelector(".ln_input")
-const ln_btn = document.querySelector(".ln_btn")
+const transactionsContainer = document.querySelector(".transactions");
+const totalBalance = document.querySelector(".total-balance");
+const welcomeText = document.querySelector(".wolecom");
+const dashboard = document.querySelector(".dashboard");
 
-// CLOSE ACCOUNT Elements
-const cl_userName = document.querySelector(".cl_userName")
-const cl_password = document.querySelector(".cl_password")
-
-
-// Transaction Historique
-const conatinerTransactions = document.querySelector(".transactions")
-
-
-// Total Balance
-const totalBalance = document.querySelector(".total-balance")
-
-// Wolcome
-const wolecom = document.querySelector(".wolecom")
-
-// Content App
-const dashBoard = document.querySelector(".dashboard")
-
-// Data 
-const account1 = {
+const accounts = [
+  {
     owner: "Aimad Moustajil",
-    movements: [100, -100, 200, -250],
+    movements: [
+      1000,
+      -500,
+      250,
+      -100,
+      300,
+      450,
+      -200,
+      1200,
+      -50,
+      700,
+      -320,
+      90,
+      1500,
+      -800,
+      60,
+      430,
+      -120,
+      980,
+      -45,
+      210,
+      -600,
+      3000,
+      -1500,
+      75,
+      640,
+      -230,
+      110,
+      520,
+      -95,
+      870,
+    ],
     interestRate: 1.2,
-    pin: 1111
-};
+    pin: 1111,
+  },
 
-const account2 = {
+  {
     owner: "Sara Benali",
-    movements: [500, -120, 340, -50, 900],
+    movements: [
+      500,
+      -120,
+      340,
+      -50,
+      900,
+      250,
+      -300,
+      700,
+      -80,
+      430,
+      1200,
+      -600,
+      150,
+      -40,
+      980,
+      320,
+      -90,
+      1100,
+      -450,
+      200,
+    ],
     interestRate: 1.5,
-    pin: 2222
-};
+    pin: 2222,
+  },
 
-const account3 = {
+  {
     owner: "Youssef Karim",
-    movements: [1200, -300, -150, 700, 400],
+    movements: [
+      1200,
+      -300,
+      -150,
+      700,
+      400,
+      1500,
+      -700,
+      220,
+      -50,
+      980,
+      450,
+      -100,
+      3000,
+      -1200,
+      650,
+      -90,
+      720,
+      -400,
+      180,
+      990,
+    ],
     interestRate: 1.1,
-    pin: 3333
-};
+    pin: 3333,
+  },
 
-const account4 = {
+  {
     owner: "Lina Haddad",
-    movements: [200, 450, -100, -80, 600],
+    movements: [
+      200,
+      450,
+      -100,
+      -80,
+      600,
+      1000,
+      -250,
+      300,
+      -60,
+      120,
+      980,
+      -400,
+      750,
+      -150,
+      2100,
+      -900,
+      430,
+      620,
+      -70,
+      150,
+    ],
     interestRate: 1.3,
-    pin: 4444
-};
+    pin: 4444,
+  },
 
-const account5 = {
+  {
     owner: "Omar El Idrissi",
-    movements: [1000, -500, 250, -100, 300],
+    movements: [
+      1000,
+      -500,
+      250,
+      -100,
+      300,
+      450,
+      -200,
+      1200,
+      -50,
+      700,
+      -320,
+      90,
+      1500,
+      -800,
+      60,
+      430,
+      -120,
+      980,
+      -45,
+      210,
+      -600,
+      3000,
+      -1500,
+      75,
+      640,
+      -230,
+      110,
+      520,
+      -95,
+      870,
+    ],
     interestRate: 1.4,
-    pin: 5555
+    pin: 5555,
+  },
+];
+
+const createUsernames = accounts => {
+  accounts.forEach(account => {
+    account.username = account.owner
+      .toLowerCase()
+      .split(" ")
+      .map(word => word[0])
+      .join("");
+  });
 };
 
-const accounts = [account1,account2,account3,account4,account5];
+const displayMovements = movements => {
+  transactionsContainer.innerHTML = "";
 
-// Function
+  movements.forEach((movement, index) => {
+    const type = movement > 0 ? "deposit" : "withdraw";
 
-// Add Transaction
-const displayMovement = function(movemenets) {
-    conatinerTransactions.innerHTML = '';
-    movemenets.forEach(function (mov,i) {
-        const type = mov > 0 ? "deposit" : "withdraw";
+    const html = `
+      <div class="transaction transaction--${type}">
+        <div class="transaction__left">
+          <span class="transaction__badge">
+            ${index + 1} ${type.toUpperCase()}
+          </span>
+          <p>Today</p>
+        </div>
 
-        const html = `<div class="transaction transaction--${type}">
-                        <div class="transaction__left">
-                            <span class="transaction__badge">
-                                ${type.toUpperCase()}
-                            </span>
-                            <p>Today</p>
-                        </div>
-                        <h4>$ ${mov}</h4>
-                    </div>`;
-                    conatinerTransactions.insertAdjacentHTML("afterbegin",html)
-    })
-}
+        <h4>$${movement}</h4>
+      </div>
+    `;
 
-displayMovement(account1.movements)
+    transactionsContainer.insertAdjacentHTML("afterbegin", html);
+  });
+};
 
-const calcDisplayBalance = function (movements) {
-    const balance = movements.reduce((acc,mov)=>acc+mov,0);
-    totalBalance.textContent = `$${balance}`;
-}
+const calcDisplayBalance = account => {
+  account.balance = account.movements.reduce(
+    (acc, movement) => acc + movement,
+    0
+  );
 
-calcDisplayBalance(account2.movements)
+  totalBalance.textContent = `$${account.balance}`;
+};
 
+// Display summary
+/*const calcDisplaySummary = movements => {
+  const incomes = movements
+    .filter(movement => movement > 0)
+    .reduce((acc, movement) => acc + movement, 0);
 
-// Calc Display Summary 
-const calcDisplaySummary = function(movements){
-    const incomes = movements.filter( mov => mov > 0)
-    .reduce((acc,ele) => acc + ele,0)
-}
+  const outcomes = movements
+    .filter(movement => movement < 0)
+    .reduce((acc, movement) => acc + movement, 0);
 
-calcDisplaySummary(account2.movements)
+  console.log("Income:", incomes);
+  console.log("Outcome:", outcomes);
+};*/
 
-const user = "Aimad Moustajil"
-
-const createUserName = function(acc) {
-        acc.forEach(function(acc) {
-        acc.username = 
-        acc.owner.toLocaleLowerCase()
-        .split(" ")
-        .map(word => word[0]).
-        join("");
-    })
-}
-
-createUserName(accounts)
+const updateUI = account => {
+  displayMovements(account.movements);
+  calcDisplayBalance(account);
+  //calcDisplaySummary(account.movements);
+};
 
 
-//console.log(accounts)
-//console.log(createUserName(accounts))
-
-
-// Find Account
+createUsernames(accounts);
 
 let currentAccount;
 
-// Event Handler
-btl_login.addEventListener("click", function (e) {
-    e.preventDefault();
 
-    const currentAccount = accounts.find(
-        acc => acc.username === user_input.value.trim()
-    );
+loginBtn.addEventListener("click", e => {
+  e.preventDefault();
 
-    console.log(currentAccount);
+  currentAccount = accounts.find(
+    account => account.username === loginInput.value.trim()
+  );
 
-    if (currentAccount) {
-        console.log(currentAccount.pin);
-        console.log(typeof currentAccount.pin);
+  if (
+    currentAccount &&
+    currentAccount.pin === Number(passwordInput.value)
+  ) {
+    welcomeText.textContent = `Welcome Back, ${currentAccount.owner}`;
 
-        console.log("-----------------------")
+    dashboard.style.opacity = 1;
 
-        if (currentAccount?.pin === Number(password_input.value)) {
-            // Clear Fields
-            user_input.value = password_input.value = ""
-            user_input.blur()
-            // Display UI and message
-            wolecom.textContent = `Welcome Back ,  ${currentAccount.owner}`
-            dashBoard.style.opacity = 1;
-            // Display Movement
-            displayMovement(currentAccount.movements)
-            // Display Balance
-            calcDisplayBalance(currentAccount.movements)
-        } else {
-            console.log("Wrong PIN");
-        }
-    } else {
-        console.log("Account not found");
-    }
+    loginInput.value = "";
+    passwordInput.value = "";
+
+    loginInput.blur();
+    passwordInput.blur();
+
+    updateUI(currentAccount);
+  } else {
+    alert("Invalid username or PIN");
+  }
 });
+
+
+transferBtn.addEventListener("click", e => {
+  e.preventDefault();
+  const amount = Number(transferAmountInput.value);
+  const receiverAccount = accounts.find(
+    account => account.username === transferUserInput.value.trim()
+  );
+
+  if (
+    amount > 0 &&
+    receiverAccount &&
+    currentAccount.balance >= amount &&
+    receiverAccount.username !== currentAccount.username
+  ) {
+    // Add movement
+    currentAccount.movements.push(-amount);
+    receiverAccount.movements.push(amount);
+
+    // Update UI
+    updateUI(currentAccount);
+
+    // Clear inputs
+    transferAmountInput.value = "";
+    transferUserInput.value = "";
+  } else {
+    alert("Transfer failed");
+  }
+});
+
+
+console.log(accounts);
