@@ -4,7 +4,7 @@
 
 // Elemenets
 const user_input = document.querySelector(".login-form__input")
-const password_input = document.querySelector(".login-form__input")
+const password_input = document.querySelector(".login-form__input_password")
 const btl_login = document.querySelector(".login-form__btn")
 
 //TRANSFER Elements
@@ -27,6 +27,12 @@ const conatinerTransactions = document.querySelector(".transactions")
 
 // Total Balance
 const totalBalance = document.querySelector(".total-balance")
+
+// Wolcome
+const wolecom = document.querySelector(".wolecom")
+
+// Content App
+const dashBoard = document.querySelector(".dashboard")
 
 // Data 
 const account1 = {
@@ -129,12 +135,36 @@ createUserName(accounts)
 let currentAccount;
 
 // Event Handler
-btl_login.addEventListener("click",function(e){
-    e.preventDefault()
-    currentAccount = accounts.find(
-        acc => acc.owner === user_input.value.toString()
-    )
+btl_login.addEventListener("click", function (e) {
+    e.preventDefault();
 
+    const currentAccount = accounts.find(
+        acc => acc.username === user_input.value.trim()
+    );
 
-    console.log(currentAccount)
-})
+    console.log(currentAccount);
+
+    if (currentAccount) {
+        console.log(currentAccount.pin);
+        console.log(typeof currentAccount.pin);
+
+        console.log("-----------------------")
+
+        if (currentAccount?.pin === Number(password_input.value)) {
+            // Clear Fields
+            user_input.value = password_input.value = ""
+            user_input.blur()
+            // Display UI and message
+            wolecom.textContent = `Welcome Back ,  ${currentAccount.owner}`
+            dashBoard.style.opacity = 1;
+            // Display Movement
+            displayMovement(currentAccount.movements)
+            // Display Balance
+            calcDisplayBalance(currentAccount.movements)
+        } else {
+            console.log("Wrong PIN");
+        }
+    } else {
+        console.log("Account not found");
+    }
+});
