@@ -330,6 +330,57 @@ loanBtn.addEventListener("click",function(e){
     if (amount > 0 && currentAccount.movements.some(
         mov => mov >= amount/10
     )) {
-        
+        currentAccount.movements.push(amount)
+
+        updateUI(currentAccount)
     }
+    loanInput.value  = "";
 })
+
+
+// Exercise
+
+const breeds = [
+    {
+        breed: "German Shepherd",
+        averageWeight: 32,
+        activities: ["fetch", "swimming", "protection training"]
+    },
+    {
+        breed: "Golden Retriever",
+        averageWeight: 30,
+        activities: ["fetch", "swimming", "running"]
+    },
+    {
+        breed: "Husky",
+        averageWeight: 27,
+        activities: ["sled pulling", "running", "hiking"]
+    },
+    {
+        breed: "Labrador Retriever",
+        averageWeight: 29,
+        activities: ["fetch", "swimming", "agility"]
+    },
+    {
+        breed: "Bulldog",
+        averageWeight: 24,
+        activities: ["walking", "light play", "sleeping"]
+    },
+    {
+        breed: "Border Collie",
+        averageWeight: 20,
+        activities: ["agility", "herding", "frisbee"]
+    },
+    {
+        breed: "Doberman",
+        averageWeight: 35,
+        activities: ["guarding", "running", "obedience training"]
+    },
+    {
+        breed: "Beagle",
+        averageWeight: 11,
+        activities: ["tracking", "walking", "exploring"]
+    }
+];
+
+// Array Grouping
